@@ -24,3 +24,17 @@
   to = "https://eu.i.posthog.com/:splat"
   status = 200
   force = true
+
+# Security headers (OWASP self-review, 26 Nov 2026). The pages use inline scripts, the Tailwind
+# CDN and PostHog, so the CSP deliberately leaves scripts alone (a script policy would need
+# 'unsafe-inline' and buy little) and sets only directives these pages cannot trip over: never
+# framed, no plugins, no <base> rewriting, forms post only to this site. Requests made with fetch()
+# (the access-request form) are not affected by form-action.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
