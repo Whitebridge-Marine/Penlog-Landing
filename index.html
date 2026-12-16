@@ -271,7 +271,10 @@
 					  Watch Demo →
 					</a>
                 </div>
-                <p class="-mt-8 mb-12 text-center"><a href="/check" onclick="track('check_link_clicked', {from: 'hero'})" class="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-4">Take the 2-minute drydock check →</a></p>
+                <div class="-mt-6 mb-12 flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center text-center">
+                    <a href="/check" onclick="track('check_link_clicked', {from: 'hero'})" class="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-4">Take the 2-minute drydock check →</a>
+                    <a href="/img/check/PenLog-Sample-Close-Out-Report.pdf" target="_blank" rel="noopener" onclick="track('sample_report_opened', {from: 'hero'})" class="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-4">See a sample close-out report (PDF) →</a>
+                </div>
                 
                 <!-- Trust Indicators -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm text-gray-600 max-w-3xl mx-auto">
